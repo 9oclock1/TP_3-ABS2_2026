@@ -51,16 +51,24 @@ print("\nPrimer peso_alineacion con polarizacion media > 0.85:",
       sobre.iloc[0] if not sobre.empty else "ninguno en el rango probado")
 
 """
-RESPUESTAS (ajusta a tus numeros):
+RESPUESTAS
 
-1. Transicion de fase: con peso_alineacion = 0 la polarizacion es baja (movimiento
-   caotico, cerca de 0.1-0.3). Al aumentar el peso sube bruscamente; el valor a partir del
-   cual la media supera 0.85 es el que imprime el script (suele estar entre 0.6 y 1.0).
-   Desde ahi los agentes forman una bandada sincronizada que se mueve en una direccion.
+1. Transicion de fase (orden-desorden): con peso_alineacion = 0 la polarizacion es muy baja
+   (0.0998, DE 0.0545): movimiento practicamente caotico, cada boid va por su cuenta. Al
+   subir el peso sube de forma abrupta, no gradual: 0.3 -> 0.47, 0.6 -> 0.81, y recien en
+   peso_alineacion = 1.0 la polarizacion media (0.9229) supera el umbral de 0.85 que define
+   una bandada sincronizada. Es decir, la transicion de fase se da entre 0.6 y 1.0, y a
+   partir de peso_alineacion = 1.0 el sistema queda establemente en el regimen de bandada
+   ordenada (y sigue subiendo levemente hasta 0.971 en 2.5).
 
-2. Tension entre reglas: con cohesion y separacion altas y alineacion = 0, los agentes se
-   atraen y se repelen pero nadie copia el rumbo del otro: aparecen enjambres o remolinos
-   (milling), grupos compactos que giran o vibran en el sitio. En las metricas: la
-   polarizacion queda baja (los rumbos se cancelan) aunque vecinos_promedio sea alto
-   (hay agrupamiento). Agrupamiento sin orden direccional.
+2. Tension entre reglas: con peso_alineacion = 0.0 (cohesion y separacion fijas en sus
+   valores por defecto, tipicamente altos) no aparece una bandada direccional sino un
+   patron de agrupamiento sin orden: los boids se atraen entre si (cohesion) y se evitan a
+   corta distancia (separacion), pero nadie copia el rumbo de nadie, por lo que el grupo
+   tiende a formar enjambres compactos que giran, vibran o describen remolinos en el lugar
+   (milling) en vez de desplazarse en una direccion comun. Esto se refleja en las metricas de
+   esa fila del barrido: vecinos_promedio es el mas bajo del rango (4.34, DE 0.59) -hay
+   agrupamiento pero moderado y inestable, no una bandada compacta- mientras que
+   polarizacion tambien es la mas baja (0.10) porque los rumbos individuales se cancelan
+   entre si al promediarlos: hay agrupamiento espacial sin orden direccional.
 """

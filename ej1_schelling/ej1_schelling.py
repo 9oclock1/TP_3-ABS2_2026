@@ -69,3 +69,24 @@ no_conv = resumen.loc[resumen["pct_convergidas"] < 50, "umbral_similitud"]
 if not no_conv.empty:
     print(f"Primer umbral donde la mayoria de corridas NO converge en 500 ticks: {no_conv.iloc[0]}%")
 
+"""
+RESPUESTAS
+
+1. Con umbral_similitud = 30%, la similitud real promedio es 74.7% (DE 0.89, 30 replicas).
+   Difiere tanto de la tolerancia individual (30%) porque la regla es un piso minimo por
+   agente, no un objetivo: un agente se muda si tiene MENOS de 30% de vecinos iguales, pero
+   una vez que supera ese piso deja de mudarse, aunque su vecindario termine con 70, 80 o 90%
+   de similitud. Ademas las mudanzas son interdependientes: cuando alguien se va, cambia la
+   composicion de los vecindarios de alrededor, lo que puede dejar a otros agentes por debajo
+   del umbral y gatillar nuevas mudanzas (efecto cascada/feedback positivo). La combinacion de
+   "umbral como piso" + reaccion en cadena hace que la segregacion emergente sea mucho mayor
+   que el minimo exigido individualmente: una preferencia modesta se amplifica a nivel colectivo.
+
+2. Segun la grafica 2, el sistema colapsa en umbral_similitud = 80%: ahi el tiempo de
+   convergencia salta al tope de 500 ticks en el 100% de las replicas (pct_convergidas = 0%),
+   es decir, ninguna corrida logra estabilizarse. Ya se ve una suba fuerte en 70% (60.2 ticks
+   en promedio, con DE alta de 12.8), que anticipa la transicion; en 80% la demanda de
+   "vecinos iguales" supera lo que el espacio disponible puede ofrecer y los agentes quedan
+   mudandose indefinidamente sin encontrar una configuracion estable.
+"""
+

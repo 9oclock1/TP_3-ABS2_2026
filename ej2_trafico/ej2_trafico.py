@@ -67,3 +67,20 @@ for p, g in resumen.groupby("p_frenado"):
     i = g["flujo_media"].idxmax()
     print(f"p_frenado={p}: flujo maximo {g.loc[i, 'flujo_media']:.3f} en densidad {g.loc[i, 'densidad']:.2f}; "
           f"DE promedio del flujo = {g['flujo_std'].mean():.3f}")
+
+"""
+RESPUESTAS
+
+1. Capacidad critica: con p_frenado = 0.0 (ideal) el flujo maximo es 0.80 coches/tick y se
+   alcanza en densidad = 0.20. Con p_frenado = 0.3 (real) el flujo maximo cae a 0.464
+   coches/tick y el pico se adelanta a densidad = 0.10: con conductores imperfectos la via
+   colapsa (entra en congestion/atasco fantasma) con muchos menos autos que en el caso ideal.
+
+2. Impacto humano: el factor de aleatoriedad reduce la capacidad maxima de la via en
+   aproximadamente 42% (de 0.80 a 0.464 coches/tick) y adelanta el punto de colapso de
+   densidad 0.20 a 0.10. Ademas introduce variabilidad entre replicas que en el caso ideal
+   no existe (DE = 0 siempre, porque sin frenado aleatorio el sistema es determinista): con
+   p_frenado = 0.3 aparece dispersion entre corridas (DE del flujo entre 0.001 y 0.019,
+   mayor en densidades intermedias), producto de que un frenazo sin motivo se propaga hacia
+   atras como una "onda fantasma" y amplifica pequeñas diferencias iniciales entre replicas.
+"""

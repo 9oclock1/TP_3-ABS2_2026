@@ -26,3 +26,24 @@ ax.plot(r["probabilidad_propagacion"], 100 * r["prob_atravesar"], "s--", label="
 ax.set_xlabel("probabilidad_propagacion (%)"); ax.set_ylabel("%")
 ax.set_title("Umbral crítico de percolación"); ax.grid(alpha=.3); ax.legend()
 fig.tight_layout(); fig.savefig(AQUI / "ej3_umbral.png", dpi=150); plt.show()
+
+"""
+RESPUESTAS
+
+1. Umbral critico: la transicion ocurre entre 50% y 55% de probabilidad_propagacion. En 45%
+   ninguna corrida atraviesa el bosque (0%) y se quema menos del 7%. En 50% el resultado ya
+   es mixto (algunas corridas atraviesan y otras no, con % quemado muy disperso, de 20% a
+   72%), y en 55% el 100% de las corridas atraviesa, quemando 85-88% del bosque. Por lo
+   tanto el valor minimo para que el fuego atraviese casi todo el bosque de forma consistente
+   es aproximadamente 55% (el umbral critico teorico de percolacion esta justo antes, ~50%).
+
+2. Cortafuegos: una fila de patches que nunca puede incendiarse corta la conectividad del
+   reticulado (percolacion) en esa linea. El fuego que la alcanza no puede cruzarla directo,
+   por lo que debe "rodearla" por sectores donde el cortafuegos tenga huecos o terminar ahi.
+   Esto desplaza el umbral critico hacia valores de probabilidad_propagacion mas altos (se
+   necesita mas probabilidad de propagacion para que el fuego encuentre un camino alternativo
+   y aun asi atraviese), reduce el % de bosque quemado promedio para una misma probabilidad,
+   y la probabilidad de atravesar (atraveso?) baja en todo el rango barrido, sobre todo cerca
+   del umbral critico original (50-55%), donde el cortafuegos puede ser la diferencia entre
+   un incendio contenido y uno que arrasa todo el mapa.
+"""
